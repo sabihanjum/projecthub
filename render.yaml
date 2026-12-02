@@ -1,0 +1,39 @@
+services:
+  - type: web
+    name: projecthub-api-sabihanjum
+    runtime: docker
+    plan: free
+    region: oregon
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    healthCheckPath: /health
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: projecthub-db-sabihanjum
+          property: connectionString
+      - key: SECRET_KEY
+        generateValue: true
+      - key: ACCESS_TOKEN_EXPIRE_MINUTES
+        value: "60"
+      - key: CORS_ORIGINS
+        value: https://projecthub-web-sabihanjum.onrender.com
+
+  - type: web
+    name: projecthub-web-sabihanjum
+    runtime: static
+    plan: free
+    region: oregon
+    buildCommand: npm ci --prefix frontend && npm run build --prefix frontend
+    staticPublishPath: frontend/dist
+    envVars:
+      - key: VITE_API_URL
+        value: https://projecthub-api-sabihanjum.onrender.com
+
+databases:
+  - name: projecthub-db-sabihanjum
+    databaseName: projecthub
+    user: projecthub
+    plan: free
+    region: oregon
+    postgresMajorVersion: "17"
