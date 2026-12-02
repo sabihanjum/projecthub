@@ -2,6 +2,13 @@
 
 ProjectHub is a lightweight project and task management platform built for the Full Stack Engineer assignment. It includes a FastAPI REST API, a responsive React client, PostgreSQL persistence, JWT authentication with logout revocation, centralized policy-based authorization, Docker Compose, database migrations, and automated tests.
 
+## Separate repositories
+
+- [Backend API](https://github.com/sabihanjum/projecthub-backend)
+- [Frontend client](https://github.com/sabihanjum/projecthub-frontend)
+
+Each repository is independently buildable and includes its own CI workflow and Render Blueprint. This original repository remains the combined full-stack version.
+
 ## Architecture
 
 ```text
