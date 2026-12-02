@@ -23,7 +23,6 @@ services:
     name: projecthub-web-sabihanjum
     runtime: static
     plan: free
-    region: oregon
     buildCommand: npm ci --prefix frontend && npm run build --prefix frontend
     staticPublishPath: frontend/dist
     envVars:
