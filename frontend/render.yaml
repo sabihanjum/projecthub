@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: projecthub-web-sabihanjum
+    runtime: static
+    plan: free
+    buildCommand: npm ci && npm run build
+    staticPublishPath: dist
+    envVars:
+      - key: VITE_API_URL
+        value: https://projecthub-api-sabihanjum.onrender.com
